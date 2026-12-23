@@ -614,3 +614,16 @@ assets, unused Next starter SVGs, ad-hoc dbg/why scripts and unused framer-motio
 dependencies. Kept the /calendra.html -> / permanent redirect for bookmarks; kept active tests,
 native/browser checks and internal docs. Lint/typecheck, 234 tests, production build and HTTP icon/
 metadata/legacy-redirect checks passed. No live external-provider verification implied.
+
+## Requested ten-detail visual refinement
+
+Preserved Bauhaus palette and functional controls. Removed redundant landing copy, converted process
+and FAQ rules to solid containers, increased primary CTA/leading/padding and added a local warm-gradient
+calendar surface with 3.5% SVG grain. User explicitly requested grain and parallax in this iteration.
+Removed the sample calendar's status-like dot; no pulsing green indicator was present to retain.
+Short CSS one-shot, staggered hero/sample-block reveals plus real planner block opacity reveals avoid
+fake statistics or live feeds. Cursor tilt is +/-2deg, desktop hover/fine-pointer only, rAF-coalesced,
+reset on leave/cancel/scroll/resize/blur/media changes; complete cleanup. Reduced motion disables all.
+Lint/typecheck, 237 tests, production build and both browser suites passed. Desktop browser explicitly
+checks tilt/reset and reduced-motion behavior; seven landing/five site widths retain overflow/forms/
+planner coverage. No live external service verification implied.

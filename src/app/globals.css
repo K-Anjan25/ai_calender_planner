@@ -967,3 +967,11 @@ html {
     gap: 12px;
   }
 }
+
+/* A one-shot reveal of actual scheduled data, never a simulated live status. */
+@keyframes schedule-data-arrive { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .bauhaus-workspace [data-block-id] { animation: schedule-data-arrive 320ms ease-out; }
+  .bauhaus-workspace [data-block-id]:nth-of-type(2) { animation-delay: 40ms; }
+  .bauhaus-workspace [data-block-id]:nth-of-type(3) { animation-delay: 80ms; }
+}

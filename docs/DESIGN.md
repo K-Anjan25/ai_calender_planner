@@ -551,3 +551,29 @@ auth error/private/demo rejection and retry, real zero-key draft build, Rules to
 intake/discard and publishing navigation. OAuth capabilities use browser fixtures; external Google
 sign-in, real calendar writes and LLM inference are not claimed. Error retry code is compiled and
 regression-checked, not a claim of exhaustive production-fault recovery certification.
+
+## Detail refinement: hierarchy, surfaces and motion
+
+The latest design request explicitly permits subtle grain and cursor-following depth, superseding
+older no-texture/static-hero restrictions for this refinement. Retain the existing Bauhaus palette
+and calendar identity: no glow clouds, animated status beacons, fabricated counters or live-data claims.
+
+- Remove the repeated how-it-works subheadline and closing eyebrow. Hero supporting copy explains
+  task input, working-hour protection and explicit approval instead of repeating the headline.
+- Use solid process/FAQ containers and a softly filled hero footnote; remove their ornamental
+  hairlines, retaining useful calendar grids and visible input boundaries.
+- Hero primary action is 60px tall with stronger type/padding, versus the 44px secondary text action;
+  it spans the available width on phones. Increase paragraph leading, card and FAQ padding.
+- A restrained warm linear gradient backs the calendar. Local, tileable SVG grain sits over that
+  gradient at 3.5% opacity, ignores pointer events and adds no full-viewport compositing layer.
+- Headline arrives first; supporting content and calendar blocks follow in short staggered reveals.
+  Actual scheduled planner blocks get a one-shot opacity reveal. No numbers are invented or polled.
+- Hero tilt is capped at two degrees, cursor-driven, animation-frame-coalesced and restricted to
+  fine hover pointers at desktop widths. Leaving/cancelling, scrolling, resizing, blurring or changing
+  media preferences resets it. All listeners and pending frames are cleaned up. Reduced motion
+  disables both reveal animations and parallax; touch layouts remain static. Base content stays
+  available without JavaScript, with no reveal observer gating its visibility.
+
+Verification: lint/typecheck, 237 tests, production build, landing browser acceptance at seven widths
+and account/legal/planner acceptance at five widths. Added real-browser primary/secondary CTA sizing,
+reduced-motion checks and desktop tilt/reset checks; inspected mobile/desktop hero screenshots.

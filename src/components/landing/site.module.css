@@ -1,4 +1,4 @@
-/* Bauhaus: a scoped, functional design system. The planner keeps its own theme. */
+/* Shared Bauhaus identity with restrained surface and motion refinements. */
 .app {
   --paper: #f5f2e9;
   --ink: #191919;
@@ -384,13 +384,7 @@
   gap: 7px;
   align-items: center;
 }
-.liveDot {
-  width: 7px;
-  height: 7px;
-  background: var(--blue);
-  border-radius: 50%;
-  display: inline-block;
-}
+
 .dayHeaders {
   display: grid;
   grid-template-columns: 30px repeat(5, minmax(0, 1fr));
@@ -1561,4 +1555,51 @@
 .field select,
 .field textarea {
   font-size: 16px;
+}
+
+/* Solid grouping replaces ornamental rules; functional calendar/form lines remain. */
+.heroText { line-height: 1.85; max-width: 390px; }
+.hero h1 { line-height: 1.06; }
+.heroActions > .button { min-height: 60px; padding: 18px 26px; font-size: 15px; font-weight: 700; }
+.heroActions { gap: 24px; margin-top: 36px; }
+.heroNote { line-height: 1.8; }
+.heroFoot { border-top: 0; padding: 26px 24px; background: color-mix(in srgb, var(--yellow) 14%, var(--paper)); margin-bottom: 32px; }
+.posterTop { border-bottom: 0; }
+.poster { isolation: isolate; padding: 24px 16px; }
+.poster::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(145deg, var(--paper), color-mix(in srgb, var(--yellow) 18%, var(--paper)));
+}
+.poster::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('/surface-grain.svg'); opacity: .035;
+}
+.steps { border: 0; gap: 20px; }
+.steps article, .steps article + article { border: 0; padding: 32px; background: color-mix(in srgb, var(--ink) 4%, var(--paper)); }
+.steps p { line-height: 1.9; }
+.productSection, .faqSection { border: 0; }
+.plan { padding: 32px; }
+.faq, .faq:last-child { border: 0; padding-inline: 24px; background: var(--paper); margin-bottom: 12px; }
+.faq h3 button { padding-block: 24px; line-height: 1.6; }
+.faq [role='region'] p { padding-bottom: 28px; }
+.field input, .field select { min-height: 52px; }
+.field textarea { line-height: 1.8; padding-block: 16px; }
+@keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dataArrive { from { opacity: .25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: arrive 600ms ease-out both; }
+  .heroCopy > .eyebrow { animation: arrive 450ms 80ms ease-out both; }
+  .heroText { animation: arrive 500ms 140ms ease-out both; }
+  .heroActions { animation: arrive 500ms 220ms ease-out both; }
+  .heroNote { animation: arrive 450ms 300ms ease-out both; }
+  .posterTop, .posterShapes, .week, .posterBottom { animation: dataArrive 650ms 240ms ease-out both; }
+  .block { animation: dataArrive 450ms ease-out both; animation-delay: calc(300ms + var(--block-delay, 0ms)); }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .poster { transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 180ms ease-out; }
+}
+@media (max-width: 600px) {
+  .steps article, .steps article + article { padding: 24px; }
+  .heroFoot { padding: 20px 16px; }
+  .heroActions > .button { width: 100%; }
 }

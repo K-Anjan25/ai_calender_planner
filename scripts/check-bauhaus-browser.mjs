@@ -68,6 +68,25 @@ try {
     }
     const blocks = await calendar.locator('[style]').evaluateAll(nodes => nodes.map(el => { const box = el.getBoundingClientRect(); return { width: box.width, height: box.height } }))
     assert.ok(blocks.every(block => block.width > 10 && block.height > 10), 'calendar grid lost its explicit tracks')
+    const primary = page.getByRole('link', { name: 'Give your week shape', exact: true })
+    const secondary = page.getByRole('link', { name: 'See how it works', exact: true })
+    assert.ok((await primary.boundingBox()).height >= 60)
+    assert.ok((await primary.boundingBox()).height > (await secondary.boundingBox()).height)
+    const poster = calendar.locator('..')
+    assert.equal(await poster.evaluate(el => getComputedStyle(el).transform), 'none', 'reduced motion disables parallax')
+    assert.equal(await page.locator('h1').evaluate(el => getComputedStyle(el).animationName), 'none')
+    assert.equal(await calendar.getByText('Sample plan', { exact: true }).count(), 1)
+    if (width === 1280) {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      const box = await poster.boundingBox()
+      await page.mouse.move(box.x + box.width * .8, box.y + box.height * .4)
+      await page.waitForFunction(() => [...document.querySelectorAll('[style]')].some(el => el.style.getPropertyValue('--tilt-y')))
+      assert.notEqual(await poster.evaluate(el => getComputedStyle(el).transform), 'none')
+      await page.mouse.move(1, 1)
+      await page.waitForFunction(() => ![...document.querySelectorAll('[style]')].some(el => el.style.getPropertyValue('--tilt-y')))
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      assert.equal(await poster.evaluate(el => getComputedStyle(el).transform), 'none')
+    }
     await page.screenshot({ path: join(artifacts, `bauhaus-hero-${width}.png`) })
     if (width <= 760) {
       const menu = page.getByRole('button', { name: 'Open navigation' })

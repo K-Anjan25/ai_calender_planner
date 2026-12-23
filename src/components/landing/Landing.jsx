@@ -114,8 +114,52 @@ const BLOCKS = [
   },
 ];
 function Week() {
+  const poster = useRef(null);
+  useEffect(() => {
+    const node = poster.current;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+    let frame = 0;
+    let bounds;
+    function reset() {
+      cancelAnimationFrame(frame);
+      node.style.removeProperty('--tilt-x');
+      node.style.removeProperty('--tilt-y');
+      bounds = undefined;
+    }
+    function move(event) {
+      if (motion.matches || !pointer.matches) return;
+      bounds ||= node.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - 1));
+      const y = Math.max(-1, Math.min(1, (event.clientY - bounds.top) / bounds.height * 2 - 1));
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        node.style.setProperty('--tilt-x', `${-y * 2}deg`);
+        node.style.setProperty('--tilt-y', `${x * 2}deg`);
+      });
+    }
+    node.addEventListener('pointermove', move);
+    node.addEventListener('pointerleave', reset);
+    node.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('resize', reset);
+    window.addEventListener('scroll', reset, { passive: true });
+    motion.addEventListener('change', reset);
+    pointer.addEventListener('change', reset);
+    return () => {
+      reset();
+      node.removeEventListener('pointermove', move);
+      node.removeEventListener('pointerleave', reset);
+      node.removeEventListener('pointercancel', reset);
+      window.removeEventListener('blur', reset);
+      window.removeEventListener('resize', reset);
+      window.removeEventListener('scroll', reset);
+      motion.removeEventListener('change', reset);
+      pointer.removeEventListener('change', reset);
+    };
+  }, []);
   return (
-    <div className={s.poster}>
+    <div className={s.poster} ref={poster}>
       <div className={s.posterTop}>
         <span>YOUR WEEK, IN GOOD SHAPE.</span>
         <span>MON — FRI</span>
@@ -132,7 +176,7 @@ function Week() {
       >
         <div className={s.weekTop}>
           <span>
-            <span className={s.liveDot} />A week with room.
+            A week with room.
           </span>
           <span>Sample plan</span>
         </div>
@@ -161,11 +205,12 @@ function Week() {
                 }}
               />
             ))}
-            {BLOCKS.map((block) => (
+            {BLOCKS.map((block, index) => (
               <div
                 key={`${block.day}-${block.row}`}
                 className={`${s.block} ${s[block.color]}`}
                 style={{
+                  '--block-delay': `${index * 65}ms`,
                   gridColumn: block.day + 1,
                   gridRow: `${block.row + 1} / span ${block.span}`,
                 }}
@@ -540,8 +585,8 @@ export default function Landing() {
               <span>possible.</span>
             </h1>
             <p className={s.heroText}>
-              Turn a head full of tasks into a week that works. Built around
-              your time, your energy, your life.
+              Add tasks and deadlines. Protect your working hours and breaks.
+              Review the plan before anything reaches your calendar.
             </p>
             <div className={s.heroActions}>
               <Button href="/planner">Give your week shape</Button>
@@ -589,10 +634,6 @@ export default function Landing() {
                 to structured.
               </h2>
             </div>
-            <p>
-              Not another list to manage.
-              <br />A clear path from intention to action.
-            </p>
           </div>
           <div className={s.steps}>
             {[
@@ -840,7 +881,6 @@ export default function Landing() {
         <section className={s.closing}>
           <div className={s.container}>
             <span className={s.closingCircle} aria-hidden="true" />
-            <p className={s.eyebrow}>LESS CHAOS. MORE POSSIBILITY.</p>
             <h2>
               Your time.
               <br />
